@@ -1,14 +1,14 @@
 openapi: 3.0.3
 info:
   title: APNF MAN Platform - API Authentication Reference
-  version: 1.10.0
+  version: 1.11.0
   license:
     name: CC-BY-SA-4.0
     url: https://creativecommons.org/licenses/by-sa/4.0/legalcode
   description: |
     # Introduction
 
-    Welcome to the APNF MAN platform authentication API reference.
+    Welcome to the APNF MAN Platform authentication API reference.
     The API listed in this document shall be used by MAN platform API clients
     to get access tokens required for authenticating against any MAN platform non-public APIs.
     The API relies on OpenID Connect to generate the API access tokens, which will be valid for a
@@ -40,12 +40,14 @@ info:
     # References
 
     Additional API references are also available, covering other MAN platform functionalities:
-    - **MAN Platform API Reference**, covering all private APIs published by the MAN platform, including GCO and BND module APIs.
     - **MAN Platform GCO API Reference**, listing the MAN platform GCO (Gestionnaires des Certificats Opérateurs) module APIs, to manage service provider data in the MAN platform, including STI certificates.
-    - **MAN Platform BND API Reference**, listing the MAN platform BND (Base Nationale des Délégations d'affichage) module APIs, to manage display delegations that can be granted to operators for one or more telephone numbers.
     - **MAN Platform BPCO API Reference**, listing APIs published as part of the BPCO (Base Publique des Certificats Opérateurs), the MAN platform public access service used to access STI certificates.
+    - **MAN Platform BND API Reference**, listing the MAN platform BND (Base Nationale des Délégations d'affichage) module APIs, to manage display delegations that can be granted to operators for one or more telephone numbers.
+    - **MAN Platform API Reference**, covering all private APIs published by the MAN platform, including GCO and BND module APIs.
 
     # History
+
+    **1.11.0** - 2026/12/01 - N/A
 
     **1.10.0** - 2026/10/12 - N/A
 

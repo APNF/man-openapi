@@ -1,14 +1,14 @@
 openapi: 3.0.3
 info:
   title: APNF MAN Platform - GCO API Reference
-  version: 1.10.0
+  version: 1.11.0
   license:
     name: CC-BY-SA-4.0
     url: https://creativecommons.org/licenses/by-sa/4.0/legalcode
   description: |
     # Introduction
 
-    Welcome to the APNF MAN platform GCO (*Gestionnaire des Certificats Opérateurs*) API reference.
+    Welcome to the APNF MAN Platform GCO (*Gestionnaire des Certificats Opérateurs*) API reference.
     The APIs listed in this reference provide functionalities for service providers to create and
     manage the STI certificates to be used for signing their SIP telephone calls per the STIR SHAKEN
     protocol, along with functionalities to manage access to the MAN platform.
@@ -110,11 +110,15 @@ info:
     # References
 
     Additional API references are also available, covering other functionalities:
-    - **MAN Platform API Reference**, covering all APIs published by the platform, including the GCO API methods presented in this reference.
     - **MAN Platform Authentication API Reference**, providing the APIs to create access tokens require to authenticate against the APIs listed in this document.
     - **MAN Platform BPCO API Reference**, listing APIs published as part of the BPCO (Base Publique des Certificats Opérateurs), the MAN platform public access service used to access STI certificates.
+    - **MAN Platform BND API Reference**, listing the MAN platform BND (Base Nationale des Délégations d'affichage) module APIs, to manage display delegations that can be granted to operators for one or more telephone numbers.
+    - **MAN Platform API Reference**, providing the complete set of MAN platform APIs, combining the GCO and BND APIs with all platform management APIs.
 
     # History
+
+    **1.11.0** - 2026/12/01
+    - Update pattern for APNF codes to enforce a more restrictive format
 
     **1.10.0** - 2026/10/12 - N/A
 
@@ -732,7 +736,7 @@ paths:
                     APNF code assigned to the technical service provider (OPTS).
                     Required if `type` is `INDIRECT`.
                     Otherwise shall not be specified.
-                  pattern: ^([0-9A-Z]{6})$
+                  pattern: ^([0-9A-Z]{4}[0-9]{2})$
                   example: SPB000
                 csr:
                   type: string
@@ -2716,7 +2720,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
     CertificateProviderIdFilter:
       name: provider_id
       in: query
@@ -3130,7 +3134,7 @@ components:
           description: |
             APNF Code of the technical signing service provider (OPTS). Mandatory when certificate `type` is `INDIRECT`,
             `null` otherwise.
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -3204,7 +3208,7 @@ components:
           $ref: '#/components/schemas/BypassTokenId'
     BypassTokenId:
       type: string
-      pattern: ^([0-9A-Z]{6})-([0-9A-Z\-]{16})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})-([0-9A-Z\-]{16})$
       description: |
         Current token to be used by provider in "Identity-Bypass" SIP INVITE message header
         when the provider has to temporarily disable its STI-AS component.
@@ -3245,7 +3249,7 @@ components:
           description: |
             APNF Code of the technical signing service provider (OPTS). Mandatory when certificate `type` is `INDIRECT`,
             `null` otherwise.
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -3460,7 +3464,7 @@ components:
           description: |
             APNF Code of the technical signing service provider (OPTS). Mandatory when certificate `type` is `INDIRECT`,
             `null` otherwise.
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -3526,6 +3530,7 @@ components:
       description: |
         Data model for history / activity log records.
         A history / activity log describes an action performed on an object in the application.
+        Note that the `message` field is only available when a detailed message is available.
       type: object
       required:
         - id
@@ -3747,7 +3752,7 @@ components:
         opts:
           type: string
           description: APNF Code of the technical signing service provider (OPTS).
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -3905,7 +3910,7 @@ components:
     ProviderCode:
       type: string
       description: Service Provider Code. Each service provider in France is assigned a unique code by the APNF.
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: SPA000
     ProviderCreationRequest:
       type: object

@@ -1,11 +1,11 @@
 openapi: 3.0.3
 info:
   title: APNF MAN Platform - Platform API Reference
-  version: 1.10.0
+  version: 1.11.0
   description: |
     # Introduction
 
-    Welcome to the APNF MAN platform API reference.
+    Welcome to the APNF MAN Platform API reference.
 
     The APIs listed in this reference provide all functionalities available to service providers, including:
     - create and manage the STI certificates to be used for signing their SIP telephone calls per the STIR SHAKEN
@@ -67,8 +67,8 @@ info:
     | `lten` | Number, Date | Null or less than or equal | `revoked_at=lten:2024-12-31T23:59:59Z` |
     | `match` | String | Match wildcard pattern (`*` = zero or more chars, `?` = single char) | `name=match:OPC*` |
     | `not_match` | String | Does not match pattern | `code=not_match:TEST*` |
-    | `in` | All types | In a list | `status=in:[ACTIVE,REVOKED]` |
-    | `not_in` | All types | Not in a list | `status=not_in:[EXPIRED,REVOKED]` |
+    | `in` | All types | In a list | `status=in:ACTIVE,REVOKED` |
+    | `not_in` | All types | Not in a list | `status=not_in:EXPIRED,REVOKED` |
 
     **Note:** Values must be percent-encoded when containing special characters.
 
@@ -109,10 +109,18 @@ info:
     - **MAN Platform Authentication API Reference**, providing the APIs to create access tokens require to authenticate against the APIs listed in this document.
     - **MAN Platform GCO API Reference**, listing the MAN platform GCO (Gestionnaires des Certificats Opérateurs) module APIs, to manage service provider data in the MAN platform, including STI certificates.
     - **MAN Platform BPCO API Reference**, listing APIs published as part of the BPCO (Base Publique des Certificats Opérateurs), the MAN platform public access service used to access STI certificates.
+    - **MAN Platform BPCO API Reference**, listing APIs published as part of the BPCO (Base Publique des Certificats Opérateurs), the MAN platform public access service used to access STI certificates.
+    - **MAN Platform BND API Reference**, listing the MAN platform BND (Base Nationale des Délégations d'affichage) module APIs, to manage display delegations that can be granted to operators for one or more telephone numbers.
 
     # History
 
-    **1.10.0** - 2026/10/12 - N/A
+    **1.11.0** - 2026/12/01
+    - (BND) `Tn` schema - Set type to string
+    - (BND) Update telephone number pattern to allow numbers between 2 and 15 digits, and prevent leading 0.
+    - (PTF) Update pattern for APNF codes to enforce a more restrictive format
+    - (PTF) Fix format for `in` et `not_in` search criteria
+
+    **1.10.0** - 2026/10/12
     - (BND) PATCH /delegatee/{delegatee_id} - Fix `Content-Type` request header value to `application/merge-patch+json`
     - (BND) PATCH /delegation - Fix `Content-Type` request header value to `application/merge-patch+json`
     - (BND) GET /delegation/export - New CSV file format as the file now includes prestations for both OPE and OSP roles
@@ -1556,7 +1564,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: ^([0-9A-Z]{6})$
+            pattern: ^([0-9A-Z]{4}[0-9]{2})$
             example: OPC000
         - $ref: '#/components/parameters/Tn'
         - $ref: '#/components/parameters/X-Request-Id'
@@ -2395,7 +2403,7 @@ paths:
                   type: string
                   description: |
                     The code of the provider receiver
-                  pattern: ^([0-9A-Z]{6})$
+                  pattern: ^([0-9A-Z]{4}[0-9]{2})$
                   example: SPB000
                 provider_receiver_status:
                   type: string
@@ -5256,7 +5264,7 @@ paths:
                     APNF code assigned to the technical service provider (OPTS).
                     Required if `type` is `INDIRECT`.
                     Otherwise shall not be specified.
-                  pattern: ^([0-9A-Z]{6})$
+                  pattern: ^([0-9A-Z]{4}[0-9]{2})$
                   example: SPB000
                 csr:
                   type: string
@@ -7707,7 +7715,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPC000
     CallTraceAuthorProviderRoleFilter:
       name: author_provider_role
@@ -7766,7 +7774,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPC000
     CallTraceEmergencyCallFilter:
       name: emergency_call
@@ -7804,7 +7812,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6}|unknown)$
+        pattern: ^([0-9A-Z]{4}[0-9]{2}|unknown)$
       example: OPC000
     CallTraceOptsFilter:
       name: opts
@@ -7813,7 +7821,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPTS00
     CallTraceOptvFilter:
       name: optv
@@ -7822,7 +7830,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPTV00
     CallTracePaiFilter:
       name: pai
@@ -7851,7 +7859,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPC000
     CallTraceSearchTypeFilter:
       name: search_type
@@ -7876,7 +7884,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPC000
     CallTraceSearchedProviderRoleFilter:
       name: searched_provider_role
@@ -7894,7 +7902,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6}|unknown)$
+        pattern: ^([0-9A-Z]{4}[0-9]{2}|unknown)$
       example: OPC000
     CallTraceSipRejectCodeFilter:
       name: sip_reject_code
@@ -7928,7 +7936,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: TERM00
     CertificateCreatedAtFilter:
       name: created_at
@@ -7968,7 +7976,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
     CertificateProviderIdFilter:
       name: provider_id
       in: query
@@ -8311,7 +8319,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPC000
     IsmProviderEmitterStatusFilter:
       name: provider_emitter_status
@@ -8327,7 +8335,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: SPB000
     IsmProviderReceiverStatusFilter:
       name: provider_receiver_status
@@ -8359,7 +8367,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPC000
     MeteoStartDateFilter:
       name: start_date
@@ -8552,7 +8560,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketProviderAuthorApnfCodeFilter:
       name: provider_author_apnf_code
@@ -8564,7 +8572,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketReferenceIdFilter:
       name: reference_id
@@ -8616,9 +8624,9 @@ components:
         - `Z` cannot be set to 6 or 7
         - `ZA` cannot be set to 89
       schema:
-        type: integer
+        type: string
         pattern: ^([1-9][0-9]{1,14})$
-        example: 33123456789
+        example: '33123456789'
     TnEndFilter:
       name: tn_end
       in: query
@@ -8629,7 +8637,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^[0-9]{4,15}$
+        pattern: ^([1-9][0-9]{1,14})$
       example: '33123456799'
     TnStartFilter:
       name: tn_start
@@ -8641,7 +8649,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^[0-9]{4,15}$
+        pattern: ^([1-9][0-9]{1,14})$
       example: '33123456789'
     UserCreatedAtFilter:
       name: created_at
@@ -9256,7 +9264,7 @@ components:
           description: |
             APNF Code of the technical signing service provider (OPTS). Mandatory when certificate `type` is `INDIRECT`,
             `null` otherwise.
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -9330,7 +9338,7 @@ components:
           $ref: '#/components/schemas/BypassTokenId'
     BypassTokenId:
       type: string
-      pattern: ^([0-9A-Z]{6})-([0-9A-Z\-]{16})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})-([0-9A-Z\-]{16})$
       description: |
         Current token to be used by provider in "Identity-Bypass" SIP INVITE message header
         when the provider has to temporarily disable its STI-AS component.
@@ -9371,7 +9379,7 @@ components:
           description: |
             APNF Code of the technical signing service provider (OPTS). Mandatory when certificate `type` is `INDIRECT`,
             `null` otherwise.
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -9586,7 +9594,7 @@ components:
           description: |
             APNF Code of the technical signing service provider (OPTS). Mandatory when certificate `type` is `INDIRECT`,
             `null` otherwise.
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -10465,6 +10473,7 @@ components:
       description: |
         Data model for history / activity log records.
         A history / activity log describes an action performed on an object in the application.
+        Note that the `message` field is only available when a detailed message is available.
       type: object
       required:
         - id
@@ -10615,7 +10624,7 @@ components:
           type: string
           description: |
             APNF Code of the technical provider emitter
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         provider_emitter_status:
           $ref: '#/components/schemas/ISMInterconnectionType'
@@ -10623,7 +10632,7 @@ components:
           type: string
           description: |
             APNF Code of the technical provider receiver.
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: IPDI01
         provider_receiver_status:
           $ref: '#/components/schemas/ISMInterconnectionType'
@@ -10673,7 +10682,7 @@ components:
             provider_author_apnf_code:
               type: string
               description: APNF code for the provider creating the ticket
-              pattern: ^([0-9A-Z]{6})$
+              pattern: ^([0-9A-Z]{4}[0-9]{2})$
             creation_author:
               $ref: '#/components/schemas/MeteoCreationAuthor'
             reference_id:
@@ -10698,7 +10707,7 @@ components:
           $ref: '#/components/schemas/MeteoCriticality'
         disengagement_id:
           type: string
-          pattern: ^([0-9A-Z]{6})-([0-9A-Z\-]{0,16})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})-([0-9A-Z\-]{0,16})$
           description: the current disengagement_id for the provider. if the tag DISENGAGEMENT is selected, it is mandatory , else it is forbidden.
           example: APNF00-123456789-ABCDE
         end_date:
@@ -10744,7 +10753,7 @@ components:
           $ref: '#/components/schemas/MeteoCriticality'
         disengagement_id:
           type: string
-          pattern: ^([0-9A-Z]{6})-([0-9A-Z\-]{0,16})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})-([0-9A-Z\-]{0,16})$
           description: the current disengagement_id for the provider. if the tag DISENGAGEMENT is selected, it is mandatory , else it is forbidden.
           example: APNF00-123456789-ABCDE
         end_date:
@@ -10873,7 +10882,7 @@ components:
         opts:
           type: string
           description: APNF Code of the technical signing service provider (OPTS).
-          pattern: ^([0-9A-Z]{6})$
+          pattern: ^([0-9A-Z]{4}[0-9]{2})$
           example: SPB000
         name:
           type: string
@@ -11038,12 +11047,12 @@ components:
     ProviderApnfCode:
       type: string
       description: APNF code of the provider affected
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     ProviderCode:
       type: string
       description: Service Provider Code. Each service provider in France is assigned a unique code by the APNF.
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: SPA000
     ProviderCreationRequest:
       type: object
@@ -11542,14 +11551,14 @@ components:
       description: |
         Only for Voice issues
         Provider to whom the call is delivered (APNF code)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketEmitter:
       type: string
       description: |
         Only for Message issues
         APNF code for the OPTV ( technical validation provider)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
     TicketForCreation:
       allOf:
         - $ref: '#/components/schemas/TicketVoice'
@@ -11588,7 +11597,7 @@ components:
             called_number:
               type: string
               description: called number (or alias)
-              pattern: ^((\+|)[0-9]{0,13})|((\+[1-9]|0)\d{1,14})$
+              pattern: ^([1-9][0-9]{1,14})$
               example: '102030406'
             communication_timestamp:
               type: integer
@@ -11619,7 +11628,7 @@ components:
       description: |
         Only for Voice issues
         Upstream provider who delivered the call (APNF code)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketIssueType:
       type: string
@@ -11667,7 +11676,7 @@ components:
     TicketModificationAuthorCode:
       type: string
       description: The APNF code of the last modification author
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: TERM00
     TicketModificationDate:
       type: string
@@ -11677,21 +11686,21 @@ components:
     TicketNextActionRequiredBy:
       type: string
       description: next action is required by this provider (APNF code)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE200
     TicketOpts:
       type: string
       description: |
         Only for Voice issues
         APNF code for the OPTS ( technical signature provider)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketOptv:
       type: string
       description: |
         Only for Voice issues
         APNF code for the OPTV ( technical validation provider)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPTV00
     TicketPatch:
       properties:
@@ -11719,7 +11728,7 @@ components:
     TicketProviderAuthorApnfCode:
       type: string
       description: APNF code for the provider creating the ticket
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
     TicketResolution:
       type: string
       description: the resolution code
@@ -11735,7 +11744,7 @@ components:
       description: |
         Only for Voice issues
         APNF code for the original signatory provider, certificate provider
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketStatus:
       type: string
@@ -11809,14 +11818,14 @@ components:
       description: |
         Only for Voice issues
         Termination provider (APNF code)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: TERM00
     TicketTerminationProviderMessage:
       type: string
       description: |
         Only for Message issues
         APNF code for the OPTV ( technical validation provider)
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: TERM00
     TicketTypologyCode:
       type: string
@@ -11865,7 +11874,7 @@ components:
           description: |
             Only for Voice issues
             the displayed phone number
-          pattern: ^((\+|)[0-9]{0,13})|((\+[1-9]|0)\d{1,14})$
+          pattern: ^([1-9][0-9]{1,14})$
           example: '102030406'
         display_number_type:
           type: string
@@ -11935,7 +11944,7 @@ components:
             Only for Voice issues
             Calling number (if different of display number)
             (to be completed if known and different from display number)
-          pattern: ^((\+|)[0-9]{0,13})|((\+[1-9]|0)\d{1,14})$
+          pattern: ^([1-9][0-9]{1,14})$
           example: '123456789'
         is_call_breakable:
           type: boolean
@@ -11958,9 +11967,9 @@ components:
         - `CC(C)` is the country code using 2 or 3 digits. The allowed values are: 33, 590, 594, 596, 262 and 508.
         - `Z` cannot be set to 6 or 7
         - `ZA` cannot be set to 89
-      type: integer
+      type: string
       pattern: ^([1-9][0-9]{1,14})$
-      example: 33123456789
+      example: '33123456789'
     TnRange:
       description: |
         Telephone number range, represented by the starting and ending number, separated by a 'dash' character.
@@ -12152,7 +12161,7 @@ components:
     TraceDisengagementToken:
       type: string
       description: Disengagement token.
-      pattern: ^IDENTITY-BYPASS-([0-9A-Z]{6})-([0-9A-Z\-]{1,16})$
+      pattern: ^IDENTITY-BYPASS-([0-9A-Z]{4}[0-9]{2})-([0-9A-Z\-]{1,16})$
       example: IDENTITY-BYPASS-OPC000-7WVF1P3NLZE8TL9R$
     TraceId:
       type: string
@@ -12170,7 +12179,7 @@ components:
       description: |
         Service Provider Code or `unknown`.
         Each service provider in France is assigned a unique code by the APNF.
-      pattern: ^([0-9A-Z]{6}|unknown)$
+      pattern: ^([0-9A-Z]{4}[0-9]{2}|unknown)$
       example: OPC000
     TraceProviderRole:
       type: string
