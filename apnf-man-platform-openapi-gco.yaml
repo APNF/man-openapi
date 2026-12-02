@@ -117,7 +117,8 @@ info:
 
     # History
 
-    **1.11.0** - 2026/12/01 - N/A
+    **1.11.0** - 2026/12/01
+    - Update pattern for APNF codes to enforce a more restrictive format
 
     **1.10.0** - 2026/10/12 - N/A
 

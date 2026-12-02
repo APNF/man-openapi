@@ -114,9 +114,9 @@ info:
     # History
 
     **1.11.0** - 2026/12/01
-    - (BND) `Tn` schema - Set type to string
-    - (BND) Update telephone number pattern to allow numbers between 2 and 15 digits, and prevent leading 0.
-    - (BND) Update pattern for APNF codes to enforce a more restrictive format
+    - `Tn` schema - Set type to string
+    - Update telephone number pattern to allow numbers between 2 and 15 digits, and prevent leading 0.
+    - Update pattern for APNF codes to enforce a more restrictive format
 
     **1.10.0** - 2026/10/12
     - PATCH /delegatee/{delegatee_id} - Fix `Content-Type` request header value to `application/merge-patch+json`
