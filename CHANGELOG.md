@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0 - 2026/12/01
+
+- (BND) `Tn` schema - Set type to string
+- (PTF) Update telephone number pattern to allow numbers between 2 and 15 digits, and prevent leading 0.
+- (PTF) Update APNF code pattern to tigthen the format.
+- (PTF) Update pattern for APNF codes to enforce a more restrictive format
+- (PTF) Fix format for `in` et `not_in` search criteria
+
 ## 1.10.0 - 2026/10/12
 
 - (BND) PATCH /delegatee/{delegatee_id} - Fix `Content-Type` request header value to `application/merge-patch+json`

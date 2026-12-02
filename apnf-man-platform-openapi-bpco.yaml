@@ -1,14 +1,14 @@
 openapi: 3.0.3
 info:
   title: APNF MAN Platform - BPCO API Reference
-  version: 1.10.0
+  version: 1.11.0
   license:
     name: CC-BY-SA-4.0
     url: https://creativecommons.org/licenses/by-sa/4.0/legalcode
   description: |
     # Introduction
 
-    Welcome to the APNF MAN platform BPCO (*Base Publique des Certificats Opérateurs*) API reference.
+    Welcome to the APNF MAN Platform BPCO (*Base Publique des Certificats Opérateurs*) API reference.
     These APIs are publicly available and allow service provider STI-VS component to retrieve and validate STI certificates.
 
     The following resources can be retrieved from this service:
@@ -65,12 +65,14 @@ info:
     # References
 
     Additional API references are also available, covering other MAN platform functionalities:
-    - **MAN Platform API Reference**, covering all private APIs published by the MAN platform, including GCO and BND module APIs.
+    - **MAN Platform Authentication API Reference**, providing the APIs to create access tokens require to authenticate against the APIs listed in this document.
     - **MAN Platform GCO API Reference**, listing the MAN platform GCO (Gestionnaires des Certificats Opérateurs) module APIs, to manage service provider data in the MAN platform, including STI certificates.
     - **MAN Platform BND API Reference**, listing the MAN platform BND (Base Nationale des Délégations d'affichage) module APIs, to manage display delegations that can be granted to operators for one or more telephone numbers.
-    - **MAN Platform Authentication API Reference**, providing the APIs to create access tokens require to authenticate against the MAN Platform private APIs.
+    - **MAN Platform API Reference**, providing the complete set of MAN platform APIs, combining the GCO and BND APIs with all platform management APIs.
 
     # History
+
+    **1.11.0** - 2026/12/01 - N/A
 
     **1.10.0** - 2026/10/12 - N/A
 

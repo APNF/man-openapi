@@ -1,14 +1,14 @@
 openapi: 3.0.3
 info:
   title: APNF MAN Platform - BND API Reference
-  version: 1.10.0
+  version: 1.11.0
   license:
     name: CC-BY-SA-4.0
     url: https://creativecommons.org/licenses/by-sa/4.0/legalcode
   description: |
     # Introduction
 
-    Welcome to the APNF MAN platform BND (*Base Nationale des Délégations d'affichage*) API reference.
+    Welcome to the APNF MAN Platform BND (*Base Nationale des Délégations d'affichage*) API reference.
     The APIs listed in this reference provide functionalities for service providers to manage display
     delegations on telephone numbers.
 
@@ -107,11 +107,16 @@ info:
 
     Additional API references are also available, covering other functionalities:
     - **MAN Platform Authentication API Reference**, providing the APIs to create access tokens require to authenticate against the APIs listed in this document.
-    - **MAN Platform BPCO API Reference**, listing APIs published as part of the BPCO (Base Publique des Certificats Opérateurs), the MAN platform public access service used to access STI certificates.
     - **MAN Platform GCO API Reference**, listing the MAN platform GCO (Gestionnaires des Certificats Opérateurs) module APIs, to manage service provider data in the MAN platform, including STI certificates.
+    - **MAN Platform BPCO API Reference**, listing APIs published as part of the BPCO (Base Publique des Certificats Opérateurs), the MAN platform public access service used to access STI certificates.
     - **MAN Platform API Reference**, providing the complete set of MAN platform APIs, combining the GCO and BND APIs with all platform management APIs.
 
     # History
+
+    **1.11.0** - 2026/12/01
+    - (BND) `Tn` schema - Set type to string
+    - (BND) Update telephone number pattern to allow numbers between 2 and 15 digits, and prevent leading 0.
+    - (BND) Update pattern for APNF codes to enforce a more restrictive format
 
     **1.10.0** - 2026/10/12
     - PATCH /delegatee/{delegatee_id} - Fix `Content-Type` request header value to `application/merge-patch+json`
@@ -1445,7 +1450,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: ^([0-9A-Z]{6})$
+            pattern: ^([0-9A-Z]{4}[0-9]{2})$
             example: OPC000
         - $ref: '#/components/parameters/Tn'
         - $ref: '#/components/parameters/X-Request-Id'
@@ -2547,7 +2552,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketProviderAuthorApnfCodeFilter:
       name: provider_author_apnf_code
@@ -2559,7 +2564,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^([0-9A-Z]{6})$
+        pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     TicketReferenceIdFilter:
       name: reference_id
@@ -2611,9 +2616,9 @@ components:
         - `Z` cannot be set to 6 or 7
         - `ZA` cannot be set to 89
       schema:
-        type: integer
+        type: string
         pattern: ^([1-9][0-9]{1,14})$
-        example: 33123456789
+        example: '33123456789'
     TnEndFilter:
       name: tn_end
       in: query
@@ -2624,7 +2629,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^[0-9]{4,15}$
+        pattern: ^([1-9][0-9]{1,14})$
       example: '33123456799'
     TnStartFilter:
       name: tn_start
@@ -2636,7 +2641,7 @@ components:
       required: false
       schema:
         type: string
-        pattern: ^[0-9]{4,15}$
+        pattern: ^([1-9][0-9]{1,14})$
       example: '33123456789'
     X-Request-Id:
       name: X-Request-Id
@@ -3692,6 +3697,7 @@ components:
       description: |
         Data model for history / activity log records.
         A history / activity log describes an action performed on an object in the application.
+        Note that the `message` field is only available when a detailed message is available.
       type: object
       required:
         - id
@@ -3861,7 +3867,7 @@ components:
     ProviderApnfCode:
       type: string
       description: APNF code of the provider affected
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
       example: OPE100
     RFC7231.HTTP-date:
       type: string
@@ -3908,7 +3914,7 @@ components:
     TicketProviderAuthorApnfCode:
       type: string
       description: APNF code for the provider creating the ticket
-      pattern: ^([0-9A-Z]{6})$
+      pattern: ^([0-9A-Z]{4}[0-9]{2})$
     TicketResolution:
       type: string
       description: the resolution code
@@ -3963,9 +3969,9 @@ components:
         - `CC(C)` is the country code using 2 or 3 digits. The allowed values are: 33, 590, 594, 596, 262 and 508.
         - `Z` cannot be set to 6 or 7
         - `ZA` cannot be set to 89
-      type: integer
+      type: string
       pattern: ^([1-9][0-9]{1,14})$
-      example: 33123456789
+      example: '33123456789'
     TnRange:
       description: |
         Telephone number range, represented by the starting and ending number, separated by a 'dash' character.
