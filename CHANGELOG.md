@@ -2,7 +2,10 @@
 
 ## 1.11.1 - 2026/12/15
 
-- (Swagger) Loose format of filter schemas, as search operators may prepend the filter value
+- (Swagger, BND) Loose format of filter schemas, as search operators may prepend the filter value
+- (Swagger, BND) Removed unsued `OspFilter` and `OpeFilter` parameters
+- (Swagger, GCO) Add missing `CertificateRenewedFilter` filter, intrduced in 1.10.0 release
+- (Swagger, GCO) Removed unsued `CertificateProviderIdFilter` parameter
 
 ## 1.11.0 - 2026/12/01
 

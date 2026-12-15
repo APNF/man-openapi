@@ -113,6 +113,10 @@ info:
 
     # History
 
+    **1.11.1** - 2026/12/15
+    - (Swagger) Loose format of filter schemas, as search operators may prepend the filter value
+    - (Swagger) Removed unsued `OspFilter` and `OpeFilter` parameters
+
     **1.11.0** - 2026/12/01
     - `Tn` schema - Set type to string
     - Update telephone number pattern to allow numbers between 2 and 15 digits, and prevent leading 0.

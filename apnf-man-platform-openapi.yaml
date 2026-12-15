@@ -115,7 +115,10 @@ info:
     # History
 
     **1.11.1** - 2026/12/15
-    - (Swagger) Loose format of filter schemas, as search operators may prepend the filter value
+    - (Swagger, BND) Loose format of filter schemas, as search operators may prepend the filter value
+    - (Swagger, BND) Removed unsued `OspFilter` and `OpeFilter` parameters
+    - (Swagger, GCO) Add missing `CertificateRenewedFilter` filter, intrduced in 1.10.0 release
+    - (Swagger, GCO) Removed unsued `CertificateProviderIdFilter` parameter
 
     **1.11.0** - 2026/12/01
     - (BND) `Tn` schema - Set type to string
@@ -125,7 +128,6 @@ info:
 
     **1.10.0** - 2026/10/12
     - (BND) PATCH /delegatee/{delegatee_id} - Fix `Content-Type` request header value to `application/merge-patch+json`
-    - (BND) GET /delegation Clarify `tn_start` and `tn_end` documentation to describe telephone number range filtering without operators
     - (BND) PATCH /delegation - Fix `Content-Type` request header value to `application/merge-patch+json`
     - (BND) GET /delegation/export - New CSV file format as the file now includes prestations for both OPE and OSP roles
     - (GCO) GET /certificate - New optional `renewed` query parameter to filter certificates by their renewed flag.
