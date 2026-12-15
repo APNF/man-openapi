@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.1 - 2026/12/15
+
+- (Swagger) Loose format of filter schemas, as search operators may prepend the filter value
+
 ## 1.11.0 - 2026/12/01
 
 - (BND) `Tn` schema - Set type to string
@@ -12,6 +16,9 @@
 - (BND) PATCH /delegatee/{delegatee_id} - Fix `Content-Type` request header value to `application/merge-patch+json`
 - (BND) PATCH /delegation - Fix `Content-Type` request header value to `application/merge-patch+json`
 - (BND) GET /delegation/export - New CSV file format as the file now includes prestations for both OPE and OSP roles
+- (GCO) GET /certificate - New optional `renewed` query parameter to filter certificates by their renewed flag.
+- (GCO) GET /certificate/export - New optional `renewed` query parameter to filter certificates by their renewed flag.
+- (GCO) GET /certificate/archives - New optional `renewed` query parameter to filter certificates by their renewed flag.
 - (PTF) `History` schema - Remove `message` property from required elements
 - (PTF) `PaginationMetaData` schema - Update descriptions to mention cases when properties are not expected
 
